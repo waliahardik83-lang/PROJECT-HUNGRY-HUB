@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hungry Hub</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    background: #000;
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav a {
+    color: orange;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.hero {
+    font-size: 32px;
+    color: orange;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #222;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+button {
+    background: orange;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#orderModal {
+    display: none;
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+    <div class="hero">Hungry Hub ??</div>
+    <p>Delicious Food Delivered to Your Doorstep</p>
+</section>
+
+<section id="menu">
+    <h2>Menu</h2>
+    <div class="menu">
+
+        <div class="card">
+            <h3>Margherita Pizza</h3>
+            <p>Classic cheese pizza</p>
+            <button onclick="openOrderModal('Margherita Pizza')">Order Now</button>
+        </div>
+
+        <div class="card">
+            <h3>Farm Fresh Pizza</h3>
+            <p>Onion, capsicum, tomato</p>
+            <button onclick="openOrderModal('Farm Fresh Pizza')">Order Now</button>
+        </div>
+
+        <div class="card">
+            <h3>White Sauce Pasta</h3>
+            <p>Creamy delicious pasta</p>
+            <button onclick="openOrderModal('White Sauce Pasta')">Order Now</button>
+        </div>
+
+        <div class="card">
+            <h3>Aloo Tikki Burger</h3>
+            <p>Classic Indian burger</p>
+            <button onclick="openOrderModal('Aloo Tikki Burger')">Order Now</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>?? +91 9728812402</p>
+    <button onclick="callNow()">Call Now</button>
+</section>
+
+<!-- MODAL -->
+<div id="orderModal">
+    <div class="modal-content">
+        <h3 id="itemName"></h3>
+
+        <label>Quantity:</label><br>
+        <button onclick="changeQty(-1)">-</button>
+        <input type="number" id="qty" value="1" min="1">
+        <button onclick="changeQty(1)">+</button>
+
+        <br><br>
+
+        <input type="text" id="notes" placeholder="Special instructions">
+
+        <br><br>
+
+        <button onclick="placeOrder()">Place Order</button>
+        <button onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+<script>
+let currentItem = "";
+
+function openOrderModal(item) {
+    currentItem = item;
+    document.getElementById("itemName").innerText = item;
+    document.getElementById("orderModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("orderModal").style.display = "none";
+}
+
+function changeQty(val) {
+    let qty = document.getElementById("qty");
+    let num = parseInt(qty.value);
+    num += val;
+    if(num < 1) num = 1;
+    qty.value = num;
+}
+
+function placeOrder() {
+    let qty = document.getElementById("qty").value;
+    let notes = document.getElementById("notes").value;
+
+    let msg = `Hello Hungry Hub,%0AI want to order:%0AItem: ${currentItem}%0AQuantity: ${qty}%0AInstructions: ${notes}%0APayment: Cash on Delivery`;
+
+    window.open(`https://wa.me/919728812402?text=${msg}`, "_blank");
+}
+
+function callNow() {
+    window.location.href = "tel:+919728812402";
+}
+</script>
+
+</body>
+</html>
